@@ -9,6 +9,8 @@ export default async function DevTemplatePage({
   params: Promise<{ id: string }>;
   searchParams: Promise<{ slots?: string }>;
 }) {
+  if (process.env.NODE_ENV === 'production') notFound();
+
   const { id } = await params;
   const { slots: slotsParam } = await searchParams;
   const tmpl = getTemplate(id);
