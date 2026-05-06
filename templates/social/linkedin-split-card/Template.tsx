@@ -73,7 +73,7 @@ export default function Template({ slots }: { slots: SlotValues }) {
           <div className="subtext" dangerouslySetInnerHTML={{ __html: body }} />
           <div className="cta-block">
             <span className="cta-url">{url}</span>
-            <div className="cta-btn">Let&apos;s Talk -&gt;</div>
+            <div className="cta-btn">Let&apos;s Talk →</div>
           </div>
         </div>
       </div>
