@@ -21,6 +21,18 @@ const samples: Record<string, SlotValues> = {
     tagline: 'Serious technology.<br>Unserious aesthetics.',
     url: 'webifyd.com',
   },
+  'twitter-stats': {
+    tag: 'Company Intro',
+    headline: 'We Build<br><em>Digital</em><br>Infra That<br>Scales.',
+    body:
+      'Dubai-based technology partner.<br>Globally delivered. Not disappearing after launch.',
+    stats: [
+      { value: 'GCC+', label: 'Primary market focus' },
+      { value: '4', label: 'Core service verticals' },
+      { value: '∞', label: 'Scale potential' },
+    ],
+    url: "Let's Talk →",
+  },
 };
 
 export function sampleSlotsFor(id: string): SlotValues {
