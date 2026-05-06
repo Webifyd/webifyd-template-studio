@@ -33,6 +33,13 @@ const samples: Record<string, SlotValues> = {
     ],
     url: "Let's Talk →",
   },
+  'story-vertical': {
+    tag: 'Company Intro',
+    headline: 'We<br>Build<br>Digital<br><em>Infra.</em>',
+    subhead: 'Serious technology.<br>Unserious aesthetics.',
+    bullets: ['Software Development', 'WhatsApp API', 'Google Ads', 'Tech Consulting'],
+    url: 'webifyd.com',
+  },
 };
 
 export function sampleSlotsFor(id: string): SlotValues {
