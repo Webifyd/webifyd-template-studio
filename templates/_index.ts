@@ -1,5 +1,7 @@
 import InstagramServicesGridTemplate from './social/instagram-services-grid/Template';
 import { meta as instagramServicesGridMeta } from './social/instagram-services-grid/meta';
+import LinkedInSplitCardTemplate from './social/linkedin-split-card/Template';
+import { meta as linkedInSplitCardMeta } from './social/linkedin-split-card/meta';
 import type { TemplateModule } from '@/lib/types';
 
 // Turbopack does not currently expose import.meta.glob at runtime in this app.
@@ -9,5 +11,10 @@ export const templateModules: TemplateModule[] = [
     meta: instagramServicesGridMeta,
     Template: InstagramServicesGridTemplate,
     previewSrc: '/templates-preview-src/social/instagram-services-grid/preview.png',
+  },
+  {
+    meta: linkedInSplitCardMeta,
+    Template: LinkedInSplitCardTemplate,
+    previewSrc: '/templates-preview-src/social/linkedin-split-card/preview.png',
   },
 ];

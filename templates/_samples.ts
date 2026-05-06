@@ -13,6 +13,14 @@ const samples: Record<string, SlotValues> = {
     tagline: 'Shipped fast. Priced fairly.<br>Dubai-based. Globally delivered.',
     url: 'webifyd.com',
   },
+  'linkedin-split-card': {
+    tag: 'Company Intro',
+    headline: 'We Build<br>Digital Infra<br>That <em>Scales.</em>',
+    body:
+      'Dubai-based. Globally delivered.<br>Shipped fast. Priced fairly. Guaranteed<br>to not disappear after launch.',
+    tagline: 'Serious technology.<br>Unserious aesthetics.',
+    url: 'webifyd.com',
+  },
 };
 
 export function sampleSlotsFor(id: string): SlotValues {
