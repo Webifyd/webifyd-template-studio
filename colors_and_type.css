@@ -1,0 +1,349 @@
+/* ============================================
+   WEBIFYD DESIGN SYSTEM v1.0
+   Neo-Brutalism · Dubai UAE
+   "Serious technology. Unserious aesthetics."
+   ============================================ */
+
+/* ---- FONTS ---- */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/BricolageGrotesque-VariableFont_opsz_wdth_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Mono";
+  src: url("fonts/SpaceMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("fonts/InstrumentSerif-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ============================================
+   DESIGN TOKENS
+   ============================================ */
+:root {
+
+  /* === COLOURS ===
+     Orange leads. Cyan signals. Black structures. Grey supports.
+  */
+
+  /* Primary */
+  --orange:        #F4622A;   /* Hero, primary CTAs */
+  --cyan:          #00C8F0;   /* Signal, live states */
+  --black:         #0A0A0A;   /* Structure — borders, shadows, type */
+  --white:         #F7F7F7;   /* Canvas — page bg, card bg */
+  --grey:          #4A5568;   /* Neutral — secondary text */
+
+  /* Extended */
+  --deep-orange:   #E8391D;   /* Alert, destructive */
+  --deep-cyan:     #00A8CC;   /* Trust, informational */
+  --light-orange:  #FF8C5A;   /* Tints, hover states */
+
+  /* === TYPOGRAPHY ===
+     Three fonts. Three jobs. Don't mix them randomly.
+  */
+  --font-display:  "Bricolage Grotesque", sans-serif;   /* Headlines, CTAs, UI labels */
+  --font-mono:     "Space Mono", "Courier New", monospace; /* Body, data, labels, fine print */
+  --font-serif:    "Instrument Serif", Georgia, serif;   /* Taglines, pull quotes — ITALIC ONLY */
+
+  /* === TYPE SCALE === */
+  --text-hero:     clamp(48px, 8vw, 96px);
+  --text-h2:       clamp(36px, 5vw, 64px);
+  --text-serif:    clamp(32px, 4vw, 56px);
+  --text-card:     20px;
+  --text-body:     14px;
+  --text-body-sm:  13px;
+  --text-tag:      10px;
+  --text-label:    13px;
+
+  /* Line Heights */
+  --lh-hero:       0.95;
+  --lh-h2:         1.0;
+  --lh-serif:      1.1;
+  --lh-card:       1.2;
+  --lh-body:       1.75;
+  --lh-body-tight: 1.7;
+
+  /* Letter Spacing */
+  --ls-hero:       -3px;
+  --ls-h2:         -2px;
+  --ls-card:       -0.5px;
+  --ls-tag:        2px;
+  --ls-label:      4px;
+
+  /* === BORDERS ===
+     Borders are structural, not decorative. Always black.
+  */
+  --border:        3px solid #0A0A0A;
+  --border-thick:  5px solid #0A0A0A;
+  --radius:        0;   /* No border-radius. Ever. */
+
+  /* === SHADOWS ===
+     Hard offset. No blur. No blur. No blur.
+  */
+  --shadow:        5px 5px 0px #0A0A0A;
+  --shadow-lg:     8px 8px 0px #0A0A0A;
+  --shadow-xl:     12px 12px 0px #0A0A0A;
+
+  /* === SPACING ===
+     Base: 8px. Everything is a multiple of 8.
+  */
+  --space-1:  8px;
+  --space-2:  16px;
+  --space-3:  24px;
+  --space-4:  32px;
+  --space-6:  48px;
+  --space-8:  64px;
+  --space-10: 80px;
+
+  /* === ANIMATION === */
+  --dur-ui:   200ms;   /* Interactive feedback — max */
+  --dur-deco: 1200ms;  /* Decorative loops */
+  --ease:     ease-in-out;
+}
+
+
+/* ============================================
+   BASE RESETS
+   ============================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-mono);
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+
+/* ============================================
+   TYPOGRAPHY CLASSES
+   ============================================ */
+
+/* Hero H1 — Bricolage 800, massive, tight */
+.t-hero {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-hero);
+  line-height: var(--lh-hero);
+  letter-spacing: var(--ls-hero);
+  color: var(--black);
+}
+
+/* Section H2 */
+.t-h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+  color: var(--black);
+}
+
+/* Editorial serif — italic only */
+.t-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+  font-size: var(--text-serif);
+  line-height: var(--lh-serif);
+  letter-spacing: 0;
+  color: var(--black);
+}
+
+/* Card title */
+.t-card {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-card);
+  line-height: var(--lh-card);
+  letter-spacing: var(--ls-card);
+}
+
+/* Body — Space Mono */
+.t-body {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
+  color: var(--grey);
+}
+
+/* Section label — mono, ALL CAPS, tracked */
+.t-label {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: var(--text-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+/* Tag / badge text */
+.t-tag {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--text-tag);
+  letter-spacing: var(--ls-tag);
+  text-transform: uppercase;
+}
+
+
+/* ============================================
+   COMPONENT CLASSES
+   ============================================ */
+
+/* --- BUTTONS --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0;
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 12px 24px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform var(--dur-ui) var(--ease),
+    box-shadow var(--dur-ui) var(--ease);
+}
+.btn:hover  { transform: translate(-3px, -3px); box-shadow: var(--shadow-lg); }
+.btn:active { transform: translate(0, 0);        box-shadow: none; }
+
+.btn-primary { background: var(--orange);      color: #fff; }
+.btn-cyan    { background: var(--cyan);        color: var(--black); }
+.btn-danger  { background: var(--deep-orange); color: #fff; }
+.btn-ghost   { background: transparent;        color: var(--black); }
+.btn-dark    { background: var(--black);       color: #fff; }
+
+/* --- BADGES --- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--text-tag);
+  letter-spacing: var(--ls-tag);
+  text-transform: uppercase;
+  border: 2px solid var(--black);
+  border-radius: var(--radius);
+  padding: 5px 14px;
+}
+
+.badge-orange       { background: var(--orange);       color: #fff; }
+.badge-cyan         { background: var(--cyan);         color: var(--black); }
+.badge-deep-orange  { background: var(--deep-orange);  color: #fff; }
+.badge-deep-cyan    { background: var(--deep-cyan);    color: #fff; }
+.badge-light-orange { background: var(--light-orange); color: var(--black); }
+.badge-black        { background: var(--black);        color: #fff; }
+
+/* --- CARDS --- */
+.card {
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  transition:
+    transform var(--dur-ui) var(--ease),
+    box-shadow var(--dur-ui) var(--ease);
+}
+.card:hover { transform: translate(-3px, -3px); box-shadow: var(--shadow-xl); }
+
+.card-accent-cyan   { border-top: 8px solid var(--cyan); }
+.card-accent-orange { border-top: 8px solid var(--orange); }
+
+.card-body { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
+
+/* --- INPUTS --- */
+.input {
+  font-family: var(--font-mono);
+  font-size: var(--text-body-sm);
+  color: var(--black);
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 12px 16px;
+  width: 100%;
+  outline: none;
+  transition:
+    transform var(--dur-ui) var(--ease),
+    box-shadow var(--dur-ui) var(--ease);
+}
+.input:focus { transform: translate(-2px, -2px); box-shadow: var(--shadow-lg); }
+
+.input-label {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--black);
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* --- SCROLL REVEAL --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes wb-bounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  40%       { transform: translateY(-20px) rotate(-2deg); }
+  60%       { transform: translateY(-14px) rotate(1deg); }
+}
+@keyframes wb-pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.15); }
+}
+@keyframes wb-shake {
+  0%, 100% { transform: rotate(0deg); }
+  20%       { transform: rotate(-4deg); }
+  40%       { transform: rotate(4deg); }
+  60%       { transform: rotate(-3deg); }
+  80%       { transform: rotate(3deg); }
+}
+@keyframes wb-slide {
+  0%, 100% { transform: translateX(0); }
+  50%       { transform: translateX(12px); }
+}
+
+.anim-bounce { animation: wb-bounce var(--dur-deco) ease-in-out infinite; }
+.anim-pulse  { animation: wb-pulse 1s ease-in-out infinite; }
+.anim-shake  { animation: wb-shake 0.8s ease-in-out infinite; }
+.anim-slide  { animation: wb-slide 1.5s ease-in-out infinite; }

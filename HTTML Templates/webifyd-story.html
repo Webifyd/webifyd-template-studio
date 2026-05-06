@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Webifyd — Story 1080×1920</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange:       #F4622A;
+    --cyan:         #00C8F0;
+    --deep-orange:  #E8391D;
+    --grey:         #4A5568;
+    --black:        #0A0A0A;
+    --white:        #F7F7F7;
+    --font-display: 'Bricolage Grotesque', sans-serif;
+    --font-mono:    'Space Mono', monospace;
+    --font-serif:   'Instrument Serif', serif;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1080px; height:1920px; overflow:hidden; background:var(--black); }
+
+  .canvas {
+    width:1080px; height:1920px;
+    background:var(--black);
+    display:flex; flex-direction:column;
+    border: 5px solid var(--black);
+    position:relative; overflow:hidden;
+  }
+
+  /* SECTION 1 — full orange top */
+  .sec1 {
+    background: var(--orange);
+    border-bottom: 5px solid var(--black);
+    padding: 80px 72px 72px;
+    flex: 0 0 auto;
+    position:relative; overflow:hidden;
+  }
+
+  .bg-w {
+    position:absolute;
+    bottom:-160px; right:-80px;
+    font-family: var(--font-display);
+    font-weight:800; font-size:800px;
+    color: rgba(232,57,29,0.25);
+    line-height:1; letter-spacing:-0.05em;
+    user-select:none;
+  }
+
+  .s1-top {
+    display:flex; justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:80px;
+    position:relative; z-index:2;
+  }
+
+  .logo-mark {
+    width:80px; height:80px;
+    background: var(--black);
+    border: 3px solid var(--black);
+    box-shadow: 7px 7px 0px rgba(0,0,0,0.35);
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size:12px; font-weight:700;
+    letter-spacing:2.5px; text-transform:uppercase;
+    background: var(--black); color: var(--white);
+    border: 3px solid var(--black);
+    box-shadow: 5px 5px 0px rgba(0,0,0,0.3);
+    padding: 10px 24px;
+    align-self:center;
+  }
+
+  .s1-headline {
+    font-family: var(--font-display);
+    font-weight:800; font-size:168px;
+    color: var(--white);
+    line-height:0.90; letter-spacing:-6px;
+    position:relative; z-index:2;
+  }
+
+  .s1-headline em {
+    font-family: var(--font-serif);
+    font-style:italic; font-weight:400;
+    color: var(--cyan); letter-spacing:-3px;
+  }
+
+  /* SECTION 2 — black services */
+  .sec2 {
+    background: var(--black);
+    border-bottom: 5px solid var(--black);
+    padding: 72px;
+    flex: 0 0 auto;
+  }
+
+  .sec-label {
+    font-family: var(--font-mono);
+    font-size:13px; font-weight:400;
+    color: var(--grey); letter-spacing:5px;
+    text-transform:uppercase;
+    margin-bottom:40px;
+  }
+
+  .svc-list { display:flex; flex-direction:column; gap:0; }
+
+  .svc-item {
+    display:flex; align-items:center; gap:28px;
+    padding: 28px 0;
+    border-bottom: 3px solid rgba(247,247,247,0.12);
+  }
+  .svc-item:last-child { border-bottom:none; }
+
+  .svc-num {
+    font-family: var(--font-display);
+    font-weight:800; font-size:48px;
+    color: var(--orange); letter-spacing:-2px;
+    line-height:1; width:64px; flex-shrink:0;
+  }
+
+  .svc-text { flex:1; }
+
+  .svc-name {
+    font-family: var(--font-display);
+    font-weight:800; font-size:36px;
+    color: var(--white); letter-spacing:-1px;
+    line-height:1.1;
+  }
+
+  .svc-desc {
+    font-family: var(--font-mono);
+    font-size:13px; color: var(--grey);
+    line-height:1.7; margin-top:6px;
+  }
+
+  .svc-arrow {
+    font-family: var(--font-display);
+    font-weight:800; font-size:28px;
+    color: var(--cyan);
+    flex-shrink:0;
+  }
+
+  /* SECTION 3 — white CTA bottom */
+  .sec3 {
+    background: var(--white);
+    flex:1;
+    padding: 72px;
+    display:flex; flex-direction:column;
+    justify-content:space-between;
+    position:relative; overflow:hidden;
+  }
+
+  .orange-corner {
+    position:absolute;
+    top:0; right:0;
+    width:120px; height:120px;
+    background: var(--orange);
+    border-left: 5px solid var(--black);
+    border-bottom: 5px solid var(--black);
+  }
+
+  .cyan-corner {
+    position:absolute;
+    bottom:0; left:0;
+    width:100px; height:100px;
+    background: var(--cyan);
+    border-right: 5px solid var(--black);
+    border-top: 5px solid var(--black);
+  }
+
+  .tagline-block { position:relative; z-index:2; }
+
+  .tagline-serif {
+    font-family: var(--font-serif);
+    font-style:italic; font-size:52px;
+    color: var(--grey); line-height:1.2;
+    margin-bottom:32px;
+  }
+
+  .tagline-bold {
+    font-family: var(--font-display);
+    font-weight:800; font-size:42px;
+    color: var(--black); letter-spacing:-1.5px;
+    line-height:1.1;
+  }
+
+  .cta-row {
+    display:flex; flex-direction:column; gap:20px;
+    position:relative; z-index:2;
+  }
+
+  .cta-btn {
+    display:block;
+    background: var(--orange); color: var(--white);
+    font-family: var(--font-display);
+    font-weight:800; font-size:28px;
+    border: 3px solid var(--black);
+    box-shadow: 7px 7px 0px var(--black);
+    padding: 24px 40px;
+    letter-spacing:-0.5px;
+    text-align:center;
+  }
+
+  .url-row {
+    display:flex; align-items:center; justify-content:space-between;
+  }
+
+  .url-text {
+    font-family: var(--font-mono);
+    font-size:18px; font-weight:700;
+    color: var(--grey); letter-spacing:2px;
+    text-transform:uppercase;
+  }
+
+  .logo-wordmark {
+    font-family: var(--font-display);
+    font-weight:800; font-size:20px;
+    color: var(--black); letter-spacing:-0.5px;
+  }
+  .logo-sub-text {
+    font-family: var(--font-mono);
+    font-size:10px; color:var(--grey);
+    letter-spacing:2px; text-transform:uppercase;
+    margin-top:3px; text-align:right;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <!-- SECTION 1 -->
+  <div class="sec1">
+    <div class="bg-w">W</div>
+
+    <div class="s1-top">
+      <div class="logo-mark">
+        <svg width="46" height="46" viewBox="0 0 30 30" fill="none">
+          <path d="M3 24L8 7L15 17L22 7L27 24" stroke="#F4622A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M9 17.5H21" stroke="#00C8F0" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="tag">Company Intro</div>
+    </div>
+
+    <div class="s1-headline">
+      We<br>Build<br>Digital<br><em>Infra.</em>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="sec2">
+    <div class="sec-label">What we do</div>
+    <div class="svc-list">
+      <div class="svc-item">
+        <span class="svc-num">01</span>
+        <div class="svc-text">
+          <div class="svc-name">Software Development</div>
+          <div class="svc-desc">Web apps, APIs, SaaS platforms</div>
+        </div>
+        <span class="svc-arrow">→</span>
+      </div>
+      <div class="svc-item">
+        <span class="svc-num">02</span>
+        <div class="svc-text">
+          <div class="svc-name">WhatsApp API</div>
+          <div class="svc-desc">Automation, campaigns, workflows</div>
+        </div>
+        <span class="svc-arrow">→</span>
+      </div>
+      <div class="svc-item">
+        <span class="svc-num">03</span>
+        <div class="svc-text">
+          <div class="svc-name">Google Ads</div>
+          <div class="svc-desc">GCC, MENA, global campaigns</div>
+        </div>
+        <span class="svc-arrow">→</span>
+      </div>
+      <div class="svc-item">
+        <span class="svc-num">04</span>
+        <div class="svc-text">
+          <div class="svc-name">Tech Consulting</div>
+          <div class="svc-desc">Strategy, architecture, delivery</div>
+        </div>
+        <span class="svc-arrow">→</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="sec3">
+    <div class="orange-corner"></div>
+    <div class="cyan-corner"></div>
+
+    <div class="tagline-block">
+      <div class="tagline-serif">Serious technology.<br>Unserious aesthetics.</div>
+      <div class="tagline-bold">Dubai-based.<br>Globally delivered.</div>
+    </div>
+
+    <div class="cta-row">
+      <div class="cta-btn">Let's Talk. We won't pitch for 20 min.</div>
+      <div class="url-row">
+        <span class="url-text">webifyd.com</span>
+        <div>
+          <div class="logo-wordmark">WEBIFYD</div>
+          <div class="logo-sub-text">Technology LLC</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

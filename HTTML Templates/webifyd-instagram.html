@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Webifyd — Instagram Post 1080×1080</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange:       #F4622A;
+    --cyan:         #00C8F0;
+    --deep-orange:  #E8391D;
+    --grey:         #4A5568;
+    --black:        #0A0A0A;
+    --white:        #F7F7F7;
+    --font-display: 'Bricolage Grotesque', sans-serif;
+    --font-mono:    'Space Mono', monospace;
+    --font-serif:   'Instrument Serif', serif;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1080px; height:1080px; overflow:hidden; background:var(--white); }
+
+  .canvas {
+    width:1080px; height:1080px;
+    background:var(--white);
+    border: 5px solid var(--black);
+    display:flex; flex-direction:column;
+    position:relative; overflow:hidden;
+  }
+
+  /* TOP ORANGE HERO BAND */
+  .hero-band {
+    background: var(--orange);
+    border-bottom: 5px solid var(--black);
+    padding: 52px 56px 48px;
+    position:relative;
+    overflow:hidden;
+    flex-shrink:0;
+  }
+
+  .bg-w {
+    position:absolute;
+    bottom:-120px; right:-60px;
+    font-family: var(--font-display);
+    font-weight:800; font-size:600px;
+    color: rgba(232,57,29,0.25);
+    line-height:1; letter-spacing:-0.05em;
+    user-select:none;
+  }
+
+  .hero-top {
+    display:flex; align-items:flex-start;
+    justify-content:space-between;
+    margin-bottom:48px;
+    position:relative; z-index:2;
+  }
+
+  .logo-mark {
+    width:64px; height:64px;
+    background: var(--black);
+    border: 3px solid var(--black);
+    box-shadow: 6px 6px 0px rgba(0,0,0,0.35);
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size:11px; font-weight:700;
+    letter-spacing:2.5px; text-transform:uppercase;
+    background: var(--black); color: var(--white);
+    border: 3px solid var(--black);
+    box-shadow: 5px 5px 0px rgba(0,0,0,0.3);
+    padding: 8px 20px;
+    align-self:center;
+  }
+
+  .hero-headline {
+    font-family: var(--font-display);
+    font-weight:800; font-size:108px;
+    color: var(--white);
+    line-height:0.92; letter-spacing:-4px;
+    position:relative; z-index:2;
+  }
+
+  .hero-headline em {
+    font-family: var(--font-serif);
+    font-style:italic; font-weight:400;
+    color: var(--cyan); letter-spacing:-2px;
+  }
+
+  /* BOTTOM CONTENT AREA */
+  .bottom {
+    flex:1;
+    background: var(--white);
+    padding: 44px 56px;
+    display:flex; flex-direction:column;
+    justify-content:space-between;
+    position:relative;
+  }
+
+  /* Cyan corner block */
+  .corner-br {
+    position:absolute;
+    bottom:0; right:0;
+    width:80px; height:80px;
+    background: var(--cyan);
+    border-left: 5px solid var(--black);
+    border-top: 5px solid var(--black);
+  }
+
+  .mid-label {
+    font-family: var(--font-mono);
+    font-size:11px; font-weight:400;
+    color: var(--grey); letter-spacing:4px;
+    text-transform:uppercase;
+    margin-bottom:20px;
+  }
+
+  .services-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap: 14px;
+  }
+
+  .svc-card {
+    border: 3px solid var(--black);
+    box-shadow: 5px 5px 0px var(--black);
+    padding: 16px 20px;
+    background: var(--white);
+    display:flex; align-items:center; gap:12px;
+  }
+
+  .svc-num {
+    font-family: var(--font-display);
+    font-weight:800; font-size:28px;
+    color: var(--orange); letter-spacing:-1px;
+    line-height:1;
+    flex-shrink:0;
+  }
+
+  .svc-name {
+    font-family: var(--font-mono);
+    font-size:11px; font-weight:700;
+    color: var(--black); letter-spacing:1px;
+    text-transform:uppercase; line-height:1.4;
+  }
+
+  .bottom-bar {
+    display:flex; align-items:center;
+    justify-content:space-between;
+    padding-top:28px;
+    border-top: 3px solid var(--black);
+  }
+
+  .tagline {
+    font-family: var(--font-serif);
+    font-style:italic; font-size:22px;
+    color: var(--grey); line-height:1.3;
+    max-width:460px;
+  }
+
+  .url {
+    font-family: var(--font-mono);
+    font-size:13px; font-weight:700;
+    color: var(--black); letter-spacing:1px;
+    text-transform:uppercase;
+    flex-shrink:0;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <!-- HERO BAND -->
+  <div class="hero-band">
+    <div class="bg-w">W</div>
+
+    <div class="hero-top">
+      <div class="logo-mark">
+        <svg width="36" height="36" viewBox="0 0 30 30" fill="none">
+          <path d="M3 24L8 7L15 17L22 7L27 24" stroke="#F4622A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M9 17.5H21" stroke="#00C8F0" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="tag">Company Intro</div>
+    </div>
+
+    <div class="hero-headline">
+      We Build<br>Digital<br><em>Infrastructure.</em>
+    </div>
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="bottom">
+    <div class="corner-br"></div>
+
+    <div>
+      <div class="mid-label">What we do</div>
+      <div class="services-grid">
+        <div class="svc-card">
+          <span class="svc-num">01</span>
+          <span class="svc-name">Software<br>Development</span>
+        </div>
+        <div class="svc-card">
+          <span class="svc-num">02</span>
+          <span class="svc-name">WhatsApp<br>API Integration</span>
+        </div>
+        <div class="svc-card">
+          <span class="svc-num">03</span>
+          <span class="svc-name">Google Ads<br>Management</span>
+        </div>
+        <div class="svc-card">
+          <span class="svc-num">04</span>
+          <span class="svc-name">Tech<br>Consulting</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-bar">
+      <div class="tagline">Shipped fast. Priced fairly.<br>Dubai-based. Globally delivered.</div>
+      <div class="url">webifyd.com</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

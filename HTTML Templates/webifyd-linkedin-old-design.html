@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200">
+<title>Webifyd — LinkedIn Post</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 627px; overflow: hidden; background: #0a0a0a; font-family: 'Syne', sans-serif; }
+
+  .canvas {
+    width: 1200px;
+    height: 627px;
+    background: #0a0a0a;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Decorative dot grid */
+  .dot-grid {
+    position: absolute;
+    right: -30px;
+    top: -30px;
+    opacity: 0.09;
+  }
+
+  /* Circle decorations */
+  .circle-1 {
+    position: absolute;
+    width: 640px; height: 640px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,241,53,0.15);
+    right: -160px; bottom: -160px;
+  }
+  .circle-2 {
+    position: absolute;
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,241,53,0.1);
+    right: -60px; bottom: -60px;
+  }
+
+  /* Left accent bar */
+  .accent-bar {
+    position: absolute;
+    left: 0; top: 0;
+    width: 8px; height: 100%;
+    background: #C8F135;
+  }
+
+  /* Logo */
+  .logo {
+    position: absolute;
+    top: 48px; left: 64px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .logo-mark {
+    width: 52px; height: 52px;
+    background: #C8F135;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 26px;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+
+  /* Tag pill */
+  .tag {
+    position: absolute;
+    top: 56px; right: 64px;
+    background: #C8F135;
+    color: #0a0a0a;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 22px;
+    border-radius: 100px;
+  }
+
+  /* Headline */
+  .headline {
+    position: absolute;
+    left: 64px; top: 160px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 72px;
+    color: #fff;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+
+  /* Sub */
+  .subtext {
+    position: absolute;
+    left: 64px; bottom: 80px;
+    width: 640px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    font-size: 22px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+
+  /* CTA */
+  .cta {
+    position: absolute;
+    right: 64px; bottom: 48px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    color: #C8F135;
+    letter-spacing: 0.01em;
+  }
+
+  /* Services row */
+  .services {
+    position: absolute;
+    left: 64px; bottom: 44px;
+    display: flex;
+    gap: 10px;
+  }
+  .service-chip {
+    background: rgba(200,241,53,0.08);
+    border: 1px solid rgba(200,241,53,0.2);
+    color: rgba(255,255,255,0.6);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    padding: 6px 16px;
+    border-radius: 100px;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <!-- Dot grid -->
+  <svg class="dot-grid" width="420" height="420" viewBox="0 0 420 420">
+    <defs>
+      <pattern id="dots" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="2" fill="#C8F135"/>
+      </pattern>
+    </defs>
+    <rect width="420" height="420" fill="url(#dots)"/>
+  </svg>
+
+  <!-- Circles -->
+  <div class="circle-1"></div>
+  <div class="circle-2"></div>
+
+  <!-- Accent bar -->
+  <div class="accent-bar"></div>
+
+  <!-- Logo -->
+  <div class="logo">
+    <div class="logo-mark">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+        <path d="M6 25L15 5L24 25" stroke="#0a0a0a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M9.5 17H20.5" stroke="#0a0a0a" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="logo-text">Webifyd</span>
+  </div>
+
+  <!-- Tag -->
+  <div class="tag">Company Intro</div>
+
+  <!-- Headline -->
+  <div class="headline">
+    We Build Digital<br>Infrastructure<br>That Scales.
+  </div>
+
+  <!-- Subtext -->
+  <div class="subtext">
+    Software development, WhatsApp API integration &amp; Google Ads —<br>from Dubai to the world.
+  </div>
+
+  <!-- Services chips -->
+  <div class="services">
+    <div class="service-chip">Software Dev</div>
+    <div class="service-chip">WhatsApp API</div>
+    <div class="service-chip">Google Ads</div>
+    <div class="service-chip">Tech Consulting</div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">webifyd.com →</div>
+
+</div>
+</body>
+</html>

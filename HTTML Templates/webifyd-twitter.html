@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Webifyd — Twitter/X Post 1600×900</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange:       #F4622A;
+    --cyan:         #00C8F0;
+    --deep-orange:  #E8391D;
+    --grey:         #4A5568;
+    --black:        #0A0A0A;
+    --white:        #F7F7F7;
+    --font-display: 'Bricolage Grotesque', sans-serif;
+    --font-mono:    'Space Mono', monospace;
+    --font-serif:   'Instrument Serif', serif;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1600px; height:900px; overflow:hidden; background:var(--black); }
+
+  .canvas {
+    width:1600px; height:900px;
+    background:var(--black);
+    display:grid;
+    grid-template-columns: 700px 1fr;
+    border: 5px solid var(--black);
+    overflow:hidden;
+    position:relative;
+  }
+
+  /* LEFT — black panel */
+  .left {
+    background: var(--black);
+    border-right: 5px solid rgba(247,247,247,0.12);
+    padding: 60px 72px;
+    display:flex; flex-direction:column;
+    justify-content:space-between;
+    position:relative; overflow:hidden;
+  }
+
+  .left-border-accent {
+    position:absolute;
+    left:0; top:0; bottom:0;
+    width:8px;
+    background: var(--orange);
+  }
+
+  .bg-w-left {
+    position:absolute;
+    bottom:-100px; right:-60px;
+    font-family: var(--font-display);
+    font-weight:800; font-size:600px;
+    color: rgba(247,247,247,0.04);
+    line-height:1; letter-spacing:-0.05em;
+    user-select:none;
+  }
+
+  .logo-area {
+    display:flex; align-items:center; gap:18px;
+    position:relative; z-index:2;
+  }
+
+  .logo-mark {
+    width:64px; height:64px;
+    background: var(--orange);
+    border: 3px solid rgba(247,247,247,0.15);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+
+  .logo-text-col { display:flex; flex-direction:column; gap:2px; }
+
+  .logo-wordmark {
+    font-family: var(--font-display);
+    font-weight:800; font-size:26px;
+    color: var(--white); letter-spacing:-0.02em;
+  }
+
+  .logo-sub {
+    font-family: var(--font-mono);
+    font-size:10px; color:rgba(247,247,247,0.4);
+    letter-spacing:3px; text-transform:uppercase;
+  }
+
+  .headline {
+    font-family: var(--font-display);
+    font-weight:800; font-size:88px;
+    color: var(--white);
+    line-height:0.93; letter-spacing:-4px;
+    position:relative; z-index:2;
+  }
+
+  .headline em {
+    font-family: var(--font-serif);
+    font-style:italic; font-weight:400;
+    color: var(--orange); letter-spacing:-2px;
+  }
+
+  .subtext {
+    font-family: var(--font-mono);
+    font-size:15px; color:rgba(247,247,247,0.45);
+    line-height:1.8;
+    position:relative; z-index:2;
+    max-width:520px;
+  }
+
+  .cta-btn {
+    display:inline-block;
+    background: var(--orange); color: var(--white);
+    font-family: var(--font-display);
+    font-weight:800; font-size:18px;
+    border: 3px solid rgba(247,247,247,0.2);
+    box-shadow: 6px 6px 0px rgba(247,247,247,0.1);
+    padding: 14px 32px;
+    letter-spacing:-0.3px;
+    position:relative; z-index:2;
+    align-self:flex-start;
+  }
+
+  /* RIGHT — white panel */
+  .right {
+    background: var(--white);
+    padding: 60px 72px;
+    display:flex; flex-direction:column;
+    justify-content:space-between;
+    position:relative; overflow:hidden;
+  }
+
+  /* Cyan top-right square */
+  .cyan-square {
+    position:absolute;
+    top:0; right:0;
+    width:120px; height:120px;
+    background: var(--cyan);
+    border-left: 5px solid var(--black);
+    border-bottom: 5px solid var(--black);
+    z-index:1;
+  }
+
+  /* Orange bottom-left square */
+  .orange-sq {
+    position:absolute;
+    bottom:0; left:0;
+    width:80px; height:80px;
+    background: var(--orange);
+    border-right: 5px solid var(--black);
+    border-top: 5px solid var(--black);
+    z-index:1;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size:11px; font-weight:700;
+    letter-spacing:2.5px; text-transform:uppercase;
+    background: var(--orange); color: var(--white);
+    border: 3px solid var(--black);
+    box-shadow: 5px 5px 0px var(--black);
+    padding: 8px 20px;
+    align-self:flex-start;
+    position:relative; z-index:2;
+  }
+
+  /* Stats */
+  .stats { display:flex; flex-direction:column; gap:4px; position:relative; z-index:2; }
+
+  .stat-row {
+    display:flex; align-items:stretch;
+    border: 3px solid var(--black);
+    box-shadow: 6px 6px 0px var(--black);
+    margin-bottom:16px;
+  }
+
+  .stat-accent {
+    width:10px;
+    background: var(--orange);
+    flex-shrink:0;
+  }
+
+  .stat-accent.cyan { background: var(--cyan); }
+
+  .stat-body {
+    padding: 18px 24px;
+    flex:1;
+    background: var(--white);
+  }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-weight:800; font-size:52px;
+    color: var(--black); letter-spacing:-2px;
+    line-height:1;
+  }
+
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size:12px; font-weight:400;
+    color: var(--grey); letter-spacing:1px;
+    text-transform:uppercase;
+    margin-top:4px;
+  }
+
+  /* Services row */
+  .svc-chips {
+    display:flex; gap:12px; flex-wrap:wrap;
+    position:relative; z-index:2;
+  }
+
+  .chip {
+    font-family: var(--font-mono);
+    font-size:11px; font-weight:700;
+    letter-spacing:1.5px; text-transform:uppercase;
+    background: transparent; color: var(--black);
+    border: 3px solid var(--black);
+    box-shadow: 4px 4px 0px var(--black);
+    padding: 7px 16px;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <!-- LEFT -->
+  <div class="left">
+    <div class="left-border-accent"></div>
+    <div class="bg-w-left">W</div>
+
+    <div class="logo-area">
+      <div class="logo-mark">
+        <svg width="36" height="36" viewBox="0 0 30 30" fill="none">
+          <path d="M3 24L8 7L15 17L22 7L27 24" stroke="#F7F7F7" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M9 17.5H21" stroke="#00C8F0" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="logo-text-col">
+        <span class="logo-wordmark">WEBIFYD</span>
+        <span class="logo-sub">Technology LLC</span>
+      </div>
+    </div>
+
+    <div class="headline">
+      We Build<br><em>Digital</em><br>Infra That<br>Scales.
+    </div>
+
+    <div class="subtext">
+      Dubai-based technology partner.<br>
+      Globally delivered. Not disappearing after launch.
+    </div>
+
+    <div class="cta-btn">Let's Talk →</div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+    <div class="cyan-square"></div>
+    <div class="orange-sq"></div>
+
+    <div class="tag">Company Intro</div>
+
+    <div class="stats">
+      <div class="stat-row">
+        <div class="stat-accent"></div>
+        <div class="stat-body">
+          <div class="stat-num">GCC+</div>
+          <div class="stat-label">Primary market focus</div>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-accent cyan"></div>
+        <div class="stat-body">
+          <div class="stat-num">4</div>
+          <div class="stat-label">Core service verticals</div>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-accent"></div>
+        <div class="stat-body">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Scale potential</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-chips">
+      <div class="chip">Software Dev</div>
+      <div class="chip">WhatsApp API</div>
+      <div class="chip">Google Ads</div>
+      <div class="chip">Consulting</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
