@@ -70,7 +70,7 @@ export default function Template({ slots }: { slots: SlotValues }) {
         <div className="divider" />
 
         <div className="bottom-row">
-          <div className="subtext" dangerouslySetInnerHTML={{ __html: body }} />
+          <div className="subtext">{body}</div>
           <div className="cta-block">
             <span className="cta-url">{url}</span>
             <div className="cta-btn">Let&apos;s Talk →</div>
@@ -250,6 +250,7 @@ export default function Template({ slots }: { slots: SlotValues }) {
           color: var(--grey);
           line-height: 1.75;
           max-width: 400px;
+          white-space: pre-line;
         }
 
         .cta-block {

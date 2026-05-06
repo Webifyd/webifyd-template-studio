@@ -23,7 +23,7 @@ export default function Template({ slots }: { slots: SlotValues }) {
   const headline = String(slots.headline ?? '');
   const body = String(slots.body ?? '');
   const stats = statsFromSlots(slots);
-  const url = String(slots.url ?? "Let's Talk ->");
+  const url = String(slots.url ?? 'webifyd.com');
 
   return (
     <div className="canvas">
@@ -57,7 +57,7 @@ export default function Template({ slots }: { slots: SlotValues }) {
 
         <div className="headline" dangerouslySetInnerHTML={{ __html: headline }} />
 
-        <div className="subtext" dangerouslySetInnerHTML={{ __html: body }} />
+        <div className="subtext">{body}</div>
 
         <div className="cta-btn">{url}</div>
       </div>
@@ -70,7 +70,7 @@ export default function Template({ slots }: { slots: SlotValues }) {
 
         <div className="stats">
           {stats.map((stat, i) => (
-            <div key={`${stat.value}-${stat.label}`} className="stat-row">
+            <div key={i} className="stat-row">
               <div className={i % 2 === 1 ? 'stat-accent cyan' : 'stat-accent'} />
               <div className="stat-body">
                 <div className="stat-num">{stat.value}</div>
@@ -201,6 +201,7 @@ export default function Template({ slots }: { slots: SlotValues }) {
           position: relative;
           z-index: 2;
           max-width: 520px;
+          white-space: pre-line;
         }
 
         .cta-btn {
