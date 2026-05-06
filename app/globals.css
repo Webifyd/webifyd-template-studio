@@ -21,3 +21,26 @@
   font-style: italic;
   font-display: swap;
 }
+
+:root {
+  --orange: #F4622A;
+  --cyan: #00C8F0;
+  --deep-orange: #E8391D;
+  --deep-cyan: #00A8CC;
+  --light-orange: #FF8C5A;
+  --grey: #4A5568;
+  --black: #0A0A0A;
+  --white: #F7F7F7;
+  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-mono: 'Space Mono', 'Courier New', monospace;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --border: 3px solid #0A0A0A;
+  --border-thick: 5px solid #0A0A0A;
+  --radius: 0;
+  --shadow: 5px 5px 0px #0A0A0A;
+  --shadow-lg: 8px 8px 0px #0A0A0A;
+  --shadow-xl: 12px 12px 0px #0A0A0A;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--white); color: var(--black); font-family: var(--font-mono); }
