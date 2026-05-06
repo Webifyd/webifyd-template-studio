@@ -1,1 +1,9 @@
+node_modules
+.next
+dist
+.env*.local
+.vercel
+playwright-report
+test-results
+coverage
 .worktrees/
