@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import type { ImageSlot as ImageSlotMeta } from '@/lib/types';
@@ -66,10 +66,15 @@ export function ImageSlot({ id, slot, value, warnings, onChange }: ImageSlotProp
   const fileInputId = `slot-${id}-file`;
   const altInputId = `slot-${id}-alt`;
   const latestAltRef = useRef(value?.alt ?? '');
+  const [draftAlt, setDraftAlt] = useState(value?.alt ?? '');
 
   useEffect(() => {
-    latestAltRef.current = value?.alt ?? '';
-  }, [value?.alt]);
+    if (value) {
+      const nextAlt = value.alt ?? '';
+      latestAltRef.current = nextAlt;
+      setDraftAlt(nextAlt);
+    }
+  }, [value]);
 
   function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.currentTarget.files?.[0];
@@ -97,11 +102,13 @@ export function ImageSlot({ id, slot, value, warnings, onChange }: ImageSlotProp
           <InputLabel htmlFor={altInputId}>{slot.label} alt text</InputLabel>
           <Input
             id={altInputId}
-            value={value?.alt ?? ''}
+            value={draftAlt}
             onChange={(event) => {
-              latestAltRef.current = event.currentTarget.value;
+              const nextAlt = event.currentTarget.value;
+              latestAltRef.current = nextAlt;
+              setDraftAlt(nextAlt);
               if (value) {
-                onChange({ ...value, alt: event.currentTarget.value });
+                onChange({ ...value, alt: nextAlt });
               }
             }}
           />
