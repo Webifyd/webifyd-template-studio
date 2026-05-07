@@ -1,6 +1,7 @@
 'use client';
 
 import type { SlotValues } from '@/lib/types';
+import { sanitizeRichText } from '@/lib/ai/sanitize';
 
 export default function Template({ slots }: { slots: SlotValues }) {
   const tag = String(slots.tag ?? '');
@@ -37,7 +38,7 @@ export default function Template({ slots }: { slots: SlotValues }) {
         </div>
 
         <div>
-          <div className="tagline" dangerouslySetInnerHTML={{ __html: tagline }} />
+          <div className="tagline" dangerouslySetInnerHTML={{ __html: sanitizeRichText(tagline) }} />
           <div className="services">
             <div className="svc">
               <div className="svc-dot" />
@@ -65,7 +66,7 @@ export default function Template({ slots }: { slots: SlotValues }) {
           <div className="tag">{tag}</div>
         </div>
 
-        <div className="headline" dangerouslySetInnerHTML={{ __html: headline }} />
+        <div className="headline" dangerouslySetInnerHTML={{ __html: sanitizeRichText(headline) }} />
 
         <div className="divider" />
 

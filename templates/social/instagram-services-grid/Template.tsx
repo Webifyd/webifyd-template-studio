@@ -1,6 +1,7 @@
 'use client';
 
 import type { SlotValues } from '@/lib/types';
+import { sanitizeRichText } from '@/lib/ai/sanitize';
 
 export default function Template({ slots }: { slots: SlotValues }) {
   const headline = String(slots.headline ?? '');
@@ -35,7 +36,7 @@ export default function Template({ slots }: { slots: SlotValues }) {
           <div className="tag">{tag}</div>
         </div>
 
-        <div className="hero-headline" dangerouslySetInnerHTML={{ __html: headline }} />
+        <div className="hero-headline" dangerouslySetInnerHTML={{ __html: sanitizeRichText(headline) }} />
       </div>
 
       <div className="bottom">
@@ -47,14 +48,14 @@ export default function Template({ slots }: { slots: SlotValues }) {
             {services.map((svc, i) => (
               <div key={`${i}-${svc}`} className="svc-card">
                 <span className="svc-num">{String(i + 1).padStart(2, '0')}</span>
-                <span className="svc-name" dangerouslySetInnerHTML={{ __html: String(svc) }} />
+                <span className="svc-name" dangerouslySetInnerHTML={{ __html: sanitizeRichText(String(svc)) }} />
               </div>
             ))}
           </div>
         </div>
 
         <div className="bottom-bar">
-          <div className="tagline" dangerouslySetInnerHTML={{ __html: tagline }} />
+          <div className="tagline" dangerouslySetInnerHTML={{ __html: sanitizeRichText(tagline) }} />
           <div className="url">{url}</div>
         </div>
       </div>

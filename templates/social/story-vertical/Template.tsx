@@ -1,6 +1,7 @@
 'use client';
 
 import type { SlotValues } from '@/lib/types';
+import { sanitizeRichText } from '@/lib/ai/sanitize';
 
 function bulletsFromSlots(slots: SlotValues): string[] {
   const bullets = slots.bullets;
@@ -41,7 +42,7 @@ export default function Template({ slots }: { slots: SlotValues }) {
           <div className="tag">{tag}</div>
         </div>
 
-        <div className="s1-headline" dangerouslySetInnerHTML={{ __html: headline }} />
+        <div className="s1-headline" dangerouslySetInnerHTML={{ __html: sanitizeRichText(headline) }} />
       </section>
 
       <section className="sec2">
@@ -64,7 +65,7 @@ export default function Template({ slots }: { slots: SlotValues }) {
         <div className="cyan-corner" />
 
         <div className="tagline-block">
-          <div className="tagline-serif" dangerouslySetInnerHTML={{ __html: subhead }} />
+          <div className="tagline-serif" dangerouslySetInnerHTML={{ __html: sanitizeRichText(subhead) }} />
           <div className="tagline-bold">
             Dubai-based.
             <br />

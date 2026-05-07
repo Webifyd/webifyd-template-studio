@@ -1,6 +1,7 @@
 'use client';
 
 import type { SlotValues } from '@/lib/types';
+import { sanitizeRichText } from '@/lib/ai/sanitize';
 
 function statsFromSlots(slots: SlotValues): Array<{ label: string; value: string }> {
   const stats = slots.stats;
@@ -55,7 +56,7 @@ export default function Template({ slots }: { slots: SlotValues }) {
           </div>
         </div>
 
-        <div className="headline" dangerouslySetInnerHTML={{ __html: headline }} />
+        <div className="headline" dangerouslySetInnerHTML={{ __html: sanitizeRichText(headline) }} />
 
         <div className="subtext">{body}</div>
 
