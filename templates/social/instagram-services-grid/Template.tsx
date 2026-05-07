@@ -48,7 +48,7 @@ export default function Template({ slots }: { slots: SlotValues }) {
             {services.map((svc, i) => (
               <div key={`${i}-${svc}`} className="svc-card">
                 <span className="svc-num">{String(i + 1).padStart(2, '0')}</span>
-                <span className="svc-name" dangerouslySetInnerHTML={{ __html: sanitizeRichText(String(svc)) }} />
+                <span className="svc-name">{String(svc)}</span>
               </div>
             ))}
           </div>

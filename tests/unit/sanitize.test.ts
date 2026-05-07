@@ -22,4 +22,7 @@ describe('sanitizeRichText', () => {
 describe('hasOnlyAllowedTags', () => {
   it('true for valid', () => expect(hasOnlyAllowedTags('a<br><em>b</em>')).toBe(true));
   it('false for disallowed', () => expect(hasOnlyAllowedTags('<b>a</b>')).toBe(false));
+  it('false for allowed tags with attributes', () => {
+    expect(hasOnlyAllowedTags('<em onclick="x">a</em>')).toBe(false);
+  });
 });
