@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import type { ChangeEvent } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import type { ImageSlot as ImageSlotMeta } from '@/lib/types';
@@ -64,6 +65,11 @@ function WarningText({ warnings }: { warnings?: string[] }) {
 export function ImageSlot({ id, slot, value, warnings, onChange }: ImageSlotProps) {
   const fileInputId = `slot-${id}-file`;
   const altInputId = `slot-${id}-alt`;
+  const latestAltRef = useRef(value?.alt ?? '');
+
+  useEffect(() => {
+    latestAltRef.current = value?.alt ?? '';
+  }, [value?.alt]);
 
   function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.currentTarget.files?.[0];
@@ -76,7 +82,7 @@ export function ImageSlot({ id, slot, value, warnings, onChange }: ImageSlotProp
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === 'string') {
-        onChange({ src: reader.result, alt: value?.alt ?? '' });
+        onChange({ src: reader.result, alt: latestAltRef.current });
       }
     };
     reader.readAsDataURL(file);
@@ -92,7 +98,12 @@ export function ImageSlot({ id, slot, value, warnings, onChange }: ImageSlotProp
           <Input
             id={altInputId}
             value={value?.alt ?? ''}
-            onChange={(event) => onChange(value ? { ...value, alt: event.currentTarget.value } : { src: '', alt: event.currentTarget.value })}
+            onChange={(event) => {
+              latestAltRef.current = event.currentTarget.value;
+              if (value) {
+                onChange({ ...value, alt: event.currentTarget.value });
+              }
+            }}
           />
         </div>
       </div>
