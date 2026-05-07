@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { SlotEditor } from '@/components/editor/SlotEditor';
-import { ImageSlot } from '@/components/editor/slots/ImageSlot';
+import { ImageSlot, resolveImageRead } from '@/components/editor/slots/ImageSlot';
 
 describe('SlotEditor', () => {
   it('renders the instagram services grid slot editors in declaration order', () => {
@@ -30,5 +30,13 @@ describe('SlotEditor', () => {
 
     expect(altInput).toHaveValue('Website mockup');
     expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('ignores stale image reads when a newer file selection is active', () => {
+    expect(resolveImageRead(1, 2, 'data:first.png', 'First')).toBeNull();
+    expect(resolveImageRead(2, 2, 'data:second.png', 'Second')).toEqual({
+      src: 'data:second.png',
+      alt: 'Second',
+    });
   });
 });

@@ -62,10 +62,24 @@ function WarningText({ warnings }: { warnings?: string[] }) {
   ) : null;
 }
 
+export function resolveImageRead(
+  readId: number,
+  activeReadId: number,
+  result: string | ArrayBuffer | null,
+  alt: string,
+): ImageValue | null {
+  if (readId !== activeReadId || typeof result !== 'string') {
+    return null;
+  }
+
+  return { src: result, alt };
+}
+
 export function ImageSlot({ id, slot, value, warnings, onChange }: ImageSlotProps) {
   const fileInputId = `slot-${id}-file`;
   const altInputId = `slot-${id}-alt`;
   const latestAltRef = useRef(value?.alt ?? '');
+  const activeReadIdRef = useRef(0);
   const [draftAlt, setDraftAlt] = useState(value?.alt ?? '');
 
   useEffect(() => {
@@ -80,14 +94,24 @@ export function ImageSlot({ id, slot, value, warnings, onChange }: ImageSlotProp
     const file = event.currentTarget.files?.[0];
 
     if (!file) {
+      activeReadIdRef.current += 1;
       onChange(null);
       return;
     }
 
+    const readId = activeReadIdRef.current + 1;
+    activeReadIdRef.current = readId;
     const reader = new FileReader();
     reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        onChange({ src: reader.result, alt: latestAltRef.current });
+      const nextValue = resolveImageRead(
+        readId,
+        activeReadIdRef.current,
+        reader.result,
+        latestAltRef.current,
+      );
+
+      if (nextValue) {
+        onChange(nextValue);
       }
     };
     reader.readAsDataURL(file);
