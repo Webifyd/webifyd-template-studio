@@ -1,0 +1,28 @@
+.card {
+  background: var(--white);
+  border: var(--border);
+  border-radius: 0;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  transition: transform 200ms ease-in-out, box-shadow 200ms ease-in-out;
+}
+
+.card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-xl);
+}
+
+.cyan {
+  border-top: 8px solid var(--cyan);
+}
+
+.orange {
+  border-top: 8px solid var(--orange);
+}
+
+.body {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
