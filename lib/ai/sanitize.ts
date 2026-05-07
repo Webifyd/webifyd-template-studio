@@ -3,6 +3,7 @@ import DOMPurify from 'isomorphic-dompurify';
 const CONFIG = {
   ALLOWED_TAGS: ['br', 'em'],
   ALLOWED_ATTR: [] as string[],
+  ALLOW_DATA_ATTR: false,
   KEEP_CONTENT: true,
 };
 

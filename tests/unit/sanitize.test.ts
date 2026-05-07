@@ -25,4 +25,8 @@ describe('hasOnlyAllowedTags', () => {
   it('false for allowed tags with attributes', () => {
     expect(hasOnlyAllowedTags('<em onclick="x">a</em>')).toBe(false);
   });
+
+  it('false for allowed tags with data attributes', () => {
+    expect(hasOnlyAllowedTags('<em data-x="1">a</em>')).toBe(false);
+  });
 });
