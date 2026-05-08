@@ -3,6 +3,7 @@
 import type { CSSProperties } from 'react';
 import type { KeyboardEvent } from 'react';
 import { useRef, useState } from 'react';
+import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { generateCopyForPick } from '@/components/prompt/PromptBar';
 import { useStudio } from '@/lib/state/studio-store';
@@ -22,6 +23,14 @@ const cardShellStyle: CSSProperties = {
   gap: 12,
   justifyItems: 'center',
   minWidth: 0,
+};
+
+const gridHeaderStyle: CSSProperties = {
+  alignItems: 'center',
+  display: 'flex',
+  gap: 12,
+  gridColumn: '1 / -1',
+  justifyContent: 'flex-end',
 };
 
 const cardHeaderStyle: CSSProperties = {
@@ -103,6 +112,12 @@ export function PreviewGrid() {
 
   return (
     <section aria-label="Template previews" style={gridStyle}>
+      <div style={gridHeaderStyle}>
+        <Button disabled style={actionButtonStyle} type="button" variant="ghost">
+          Export All - ZIP
+        </Button>
+        <Badge variant="black">Phase 2</Badge>
+      </div>
       {error ? (
         <p aria-live="polite" role="alert" style={{ ...emptyStyle, gridColumn: '1 / -1' }}>
           {error}
