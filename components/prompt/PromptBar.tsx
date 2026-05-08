@@ -8,6 +8,7 @@ import { estimateUsd } from '@/lib/ai/cost';
 import type { UsageForCost } from '@/lib/ai/cost';
 import { useStudio } from '@/lib/state/studio-store';
 import type { Pick as StudioPick } from '@/lib/state/studio-store';
+import { appendHistory } from '@/lib/storage/local';
 import type { Platform, SlotValue, SlotValues } from '@/lib/types';
 import { allScenarios } from '@/scenarios/_registry';
 
@@ -287,8 +288,18 @@ export function PromptBar() {
       }
 
       setPicks(pickJson.picks);
+      let generationCost = 0;
+      const generatedValues: Record<Platform, SlotValues> = {
+        instagram: {},
+        linkedin: {},
+        story: {},
+        twitter: {},
+      };
+
       if (pickJson.usage) {
-        addCost(estimateUsd(pickJson.usage));
+        const usd = estimateUsd(pickJson.usage);
+        generationCost += usd;
+        addCost(usd);
       }
 
       await Promise.all(
@@ -297,11 +308,30 @@ export function PromptBar() {
             pick,
             prompt,
             scenarioId,
-            onValues: setSlotValues,
-            onUsage: (usage) => addCost(estimateUsd(usage)),
+            onValues: (platform, values) => {
+              generatedValues[platform] = values;
+              setSlotValues(platform, values);
+            },
+            onUsage: (usage) => {
+              const usd = estimateUsd(usage);
+              generationCost += usd;
+              addCost(usd);
+            },
           }),
         ),
       );
+
+      appendHistory({
+        id: crypto.randomUUID(),
+        createdAt: Date.now(),
+        prompt,
+        scenarioId,
+        platforms: [...platforms],
+        selections: pickJson.picks.map((pick) => ({ ...pick })),
+        values: generatedValues,
+        costUsd: generationCost,
+      });
+      window.dispatchEvent(new Event('webifyd:history-updated'));
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Generation failed.');
     } finally {
