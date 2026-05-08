@@ -109,6 +109,7 @@ export function PreviewGrid() {
   const [downloading, setDownloading] = useState<Platform | null>(null);
   const [error, setError] = useState<string | null>(null);
   const snapshotRefs = useRef<Partial<Record<Platform, HTMLDivElement | null>>>({});
+  const isBusy = isGenerating || Boolean(regenerating);
 
   if (!picks.length) {
     return <div style={emptyStyle}>Generate a set to preview platform templates.</div>;
@@ -132,6 +133,8 @@ export function PreviewGrid() {
         const isSelected = selected === pick.platform;
         const selectPlatform = () => setSelected(pick.platform);
         const openTemplatePicker = () => {
+          if (isBusy) return;
+
           setSelected(pick.platform);
           setPickerPlatform(pick.platform);
         };
@@ -195,6 +198,7 @@ export function PreviewGrid() {
               <div style={actionsStyle}>
                 <Button
                   aria-label={`Pick template for ${platformLabel(pick.platform)}`}
+                  disabled={isBusy}
                   onClick={openTemplatePicker}
                   style={actionButtonStyle}
                   type="button"

@@ -1,6 +1,8 @@
 'use client';
 
 import type { CSSProperties } from 'react';
+import { useEffect, useRef } from 'react';
+import Image from 'next/image';
 import { Button } from '@/components/ui/Button';
 import { generateCopyForPick } from '@/components/prompt/PromptBar';
 import { estimateUsd } from '@/lib/ai/cost';
@@ -105,6 +107,8 @@ function replacePlatformPick(picks: StudioPick[], nextPick: StudioPick): StudioP
 }
 
 export function TemplatePicker({ platform, onClose, onError }: TemplatePickerProps) {
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
   const picks = useStudio((state) => state.picks);
   const prompt = useStudio((state) => state.prompt);
   const scenarioId = useStudio((state) => state.scenarioId);
@@ -116,7 +120,18 @@ export function TemplatePicker({ platform, onClose, onError }: TemplatePickerPro
   const label = platformLabel(platform);
   const titleId = `template-picker-title-${platform}`;
 
+  useEffect(() => {
+    returnFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    dialogRef.current?.focus();
+
+    return () => {
+      returnFocusRef.current?.focus();
+    };
+  }, []);
+
   async function selectTemplate(templateId: string): Promise<void> {
+    if (isGenerating) return;
+
     const currentPick = picks.find((pick) => pick.platform === platform);
     if (!currentPick) {
       onClose();
@@ -156,12 +171,31 @@ export function TemplatePicker({ platform, onClose, onError }: TemplatePickerPro
 
   return (
     <div style={overlayStyle}>
-      <div aria-labelledby={titleId} aria-modal="true" role="dialog" style={dialogStyle}>
+      <div
+        aria-labelledby={titleId}
+        aria-modal="true"
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') {
+            event.stopPropagation();
+            onClose();
+          }
+        }}
+        ref={dialogRef}
+        role="dialog"
+        style={dialogStyle}
+        tabIndex={-1}
+      >
         <div style={headerStyle}>
           <h2 id={titleId} style={titleStyle}>
             Pick {label} template
           </h2>
-          <Button aria-label="Close template picker" onClick={onClose} style={closeStyle} type="button" variant="ghost">
+          <Button
+            aria-label="Close template picker"
+            onClick={onClose}
+            style={closeStyle}
+            type="button"
+            variant="ghost"
+          >
             Close
           </Button>
         </div>
@@ -169,14 +203,18 @@ export function TemplatePicker({ platform, onClose, onError }: TemplatePickerPro
           {templates.map((template) => (
             <button
               aria-label={`${label} / ${template.meta.label}`}
+              disabled={isGenerating}
               key={template.meta.id}
               onClick={() => {
                 void selectTemplate(template.meta.id);
               }}
-              style={templateButtonStyle}
+              style={{
+                ...templateButtonStyle,
+                cursor: isGenerating ? 'not-allowed' : templateButtonStyle.cursor,
+              }}
               type="button"
             >
-              <img alt="" src={template.previewSrc} style={thumbnailStyle} />
+              <Image alt="" height={320} src={template.previewSrc} style={thumbnailStyle} width={320} />
             </button>
           ))}
         </div>
