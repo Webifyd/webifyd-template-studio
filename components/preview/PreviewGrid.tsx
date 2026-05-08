@@ -6,6 +6,7 @@ import { useRef, useState } from 'react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { generateCopyForPick } from '@/components/prompt/PromptBar';
+import { estimateUsd } from '@/lib/ai/cost';
 import { useStudio } from '@/lib/state/studio-store';
 import { snapshotPlatform } from '@/lib/render/snapshot';
 import { getTemplate } from '@/templates/_registry';
@@ -101,6 +102,7 @@ export function PreviewGrid() {
   const setSelected = useStudio((state) => state.setSelected);
   const setGenerating = useStudio((state) => state.setGenerating);
   const setSlotValues = useStudio((state) => state.setSlotValues);
+  const addCost = useStudio((state) => state.addCost);
   const [regenerating, setRegenerating] = useState<Platform | null>(null);
   const [downloading, setDownloading] = useState<Platform | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -161,6 +163,7 @@ export function PreviewGrid() {
               prompt,
               scenarioId,
               onValues: setSlotValues,
+              onUsage: (usage) => addCost(estimateUsd(usage)),
             });
           } catch (caught) {
             setError(caught instanceof Error ? caught.message : 'Regeneration failed.');

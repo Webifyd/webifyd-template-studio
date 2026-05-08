@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { buildVoicePrompt } from '@/lib/ai/voice';
 import type { Platform, TemplateMeta } from '@/lib/types';
+import type { Usage } from '@/lib/ai/provider';
 import { getScenario } from '@/scenarios/_registry';
 import { allTemplates } from '@/templates/_registry';
 
@@ -84,6 +85,15 @@ export async function pickTemplates(input: {
   scenarioId: string;
   platforms: Platform[];
 }): Promise<Pick[]> {
+  const result = await pickTemplatesWithUsage(input);
+  return result.picks;
+}
+
+export async function pickTemplatesWithUsage(input: {
+  prompt: string;
+  scenarioId: string;
+  platforms: Platform[];
+}): Promise<{ picks: Pick[]; usage: Usage }> {
   const requestedPlatforms = Array.from(new Set(input.platforms));
   const scenario = getScenario(input.scenarioId);
   const candidates = filterCandidates(
@@ -133,8 +143,11 @@ Return exactly one pick for each requested platform. Only choose templateIds fro
     cache: true,
   });
 
-  return requestedPlatforms.map((platform) => {
-    const validPick = validPickForPlatform(platform, result.object.picks, candidates);
-    return validPick ?? fallbackPick(platform, candidates);
-  });
+  return {
+    picks: requestedPlatforms.map((platform) => {
+      const validPick = validPickForPlatform(platform, result.object.picks, candidates);
+      return validPick ?? fallbackPick(platform, candidates);
+    }),
+    usage: result.usage,
+  };
 }

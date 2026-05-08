@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { pickTemplates } from '@/lib/ai/matchmaker';
+import { pickTemplatesWithUsage } from '@/lib/ai/matchmaker';
 import { allScenarios } from '@/scenarios/_registry';
 
 const Body = z.object({
@@ -36,8 +36,8 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const picks = await pickTemplates(parsed.data);
-    return NextResponse.json({ picks });
+    const result = await pickTemplatesWithUsage(parsed.data);
+    return NextResponse.json(result);
   } catch (error) {
     console.error(error);
     return NextResponse.json(

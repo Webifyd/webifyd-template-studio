@@ -4,6 +4,8 @@ import { useState } from 'react';
 import type { CSSProperties } from 'react';
 import { Button } from '@/components/ui/Button';
 import { InputLabel, Textarea } from '@/components/ui/Input';
+import { estimateUsd } from '@/lib/ai/cost';
+import type { UsageForCost } from '@/lib/ai/cost';
 import { useStudio } from '@/lib/state/studio-store';
 import type { Pick as StudioPick } from '@/lib/state/studio-store';
 import type { Platform, SlotValue, SlotValues } from '@/lib/types';
@@ -138,19 +140,31 @@ function isPick(value: unknown): value is StudioPick {
   );
 }
 
-function isPickResponse(value: unknown): value is { picks: StudioPick[] } {
+function isUsageForCost(value: unknown): value is UsageForCost {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    (!('inputTokens' in value) || typeof value.inputTokens === 'number') &&
+    (!('outputTokens' in value) || typeof value.outputTokens === 'number') &&
+    (!('cachedInputTokens' in value) || typeof value.cachedInputTokens === 'number')
+  );
+}
+
+function isPickResponse(value: unknown): value is { picks: StudioPick[]; usage?: UsageForCost } {
   return (
     typeof value === 'object' &&
     value !== null &&
     'picks' in value &&
     Array.isArray(value.picks) &&
-    value.picks.every(isPick)
+    value.picks.every(isPick) &&
+    (!('usage' in value) || isUsageForCost(value.usage))
   );
 }
 
 export async function readCopyStream(
   response: Response,
   onValues: (values: SlotValues) => void,
+  onUsage?: (usage: UsageForCost) => void,
 ): Promise<void> {
   if (!response.body) {
     throw new Error('Generation response did not include a stream.');
@@ -193,6 +207,17 @@ export async function readCopyStream(
       ) {
         throw new Error(parsed.message);
       }
+
+      if (
+        typeof parsed === 'object' &&
+        parsed !== null &&
+        'type' in parsed &&
+        parsed.type === 'done' &&
+        'usage' in parsed &&
+        isUsageForCost(parsed.usage)
+      ) {
+        onUsage?.(parsed.usage);
+      }
     }
   }
 }
@@ -202,11 +227,13 @@ export async function generateCopyForPick({
   prompt,
   scenarioId,
   onValues,
+  onUsage,
 }: {
   pick: StudioPick;
   prompt: string;
   scenarioId: string;
   onValues: (platform: Platform, values: SlotValues) => void;
+  onUsage?: (usage: UsageForCost) => void;
 }): Promise<void> {
   const copyResponse = await fetch('/api/generate-copy', {
     body: JSON.stringify({ templateId: pick.templateId, prompt, scenarioId }),
@@ -218,7 +245,7 @@ export async function generateCopyForPick({
     throw new Error(`Copy generation failed for ${platformLabel(pick.platform)}.`);
   }
 
-  await readCopyStream(copyResponse, (values) => onValues(pick.platform, values));
+  await readCopyStream(copyResponse, (values) => onValues(pick.platform, values), onUsage);
 }
 
 export function PromptBar() {
@@ -232,6 +259,7 @@ export function PromptBar() {
   const setPicks = useStudio((state) => state.setPicks);
   const setGenerating = useStudio((state) => state.setGenerating);
   const setSlotValues = useStudio((state) => state.setSlotValues);
+  const addCost = useStudio((state) => state.addCost);
   const [error, setError] = useState<string | null>(null);
   const scenarios = allScenarios();
   const canGenerate = prompt.trim().length > 0 && platforms.length > 0 && !isGenerating;
@@ -259,6 +287,9 @@ export function PromptBar() {
       }
 
       setPicks(pickJson.picks);
+      if (pickJson.usage) {
+        addCost(estimateUsd(pickJson.usage));
+      }
 
       await Promise.all(
         pickJson.picks.map((pick) =>
@@ -267,6 +298,7 @@ export function PromptBar() {
             prompt,
             scenarioId,
             onValues: setSlotValues,
+            onUsage: (usage) => addCost(estimateUsd(usage)),
           }),
         ),
       );
