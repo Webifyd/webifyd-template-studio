@@ -81,14 +81,11 @@ export function ImageSlot({ id, slot, value, warnings, onChange }: ImageSlotProp
   const latestAltRef = useRef(value?.alt ?? '');
   const activeReadIdRef = useRef(0);
   const [draftAlt, setDraftAlt] = useState(value?.alt ?? '');
+  const displayedAlt = value ? (value.alt ?? '') : draftAlt;
 
   useEffect(() => {
-    if (value) {
-      const nextAlt = value.alt ?? '';
-      latestAltRef.current = nextAlt;
-      setDraftAlt(nextAlt);
-    }
-  }, [value]);
+    latestAltRef.current = displayedAlt;
+  }, [displayedAlt]);
 
   function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.currentTarget.files?.[0];
@@ -126,7 +123,7 @@ export function ImageSlot({ id, slot, value, warnings, onChange }: ImageSlotProp
           <InputLabel htmlFor={altInputId}>{slot.label} alt text</InputLabel>
           <Input
             id={altInputId}
-            value={draftAlt}
+            value={displayedAlt}
             onChange={(event) => {
               const nextAlt = event.currentTarget.value;
               latestAltRef.current = nextAlt;
