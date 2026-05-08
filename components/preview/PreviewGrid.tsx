@@ -2,7 +2,9 @@
 
 import type { CSSProperties } from 'react';
 import type { KeyboardEvent } from 'react';
+import { useState } from 'react';
 import { Button } from '@/components/ui/Button';
+import { generateCopyForPick } from '@/components/prompt/PromptBar';
 import { useStudio } from '@/lib/state/studio-store';
 import { getTemplate } from '@/templates/_registry';
 import { PlatformPreview } from './PlatformPreview';
@@ -75,7 +77,14 @@ function platformLabel(platform: Platform) {
 export function PreviewGrid() {
   const picks = useStudio((state) => state.picks);
   const selected = useStudio((state) => state.selected);
+  const prompt = useStudio((state) => state.prompt);
+  const scenarioId = useStudio((state) => state.scenarioId);
+  const isGenerating = useStudio((state) => state.isGenerating);
   const setSelected = useStudio((state) => state.setSelected);
+  const setGenerating = useStudio((state) => state.setGenerating);
+  const setSlotValues = useStudio((state) => state.setSlotValues);
+  const [regenerating, setRegenerating] = useState<Platform | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   if (!picks.length) {
     return <div style={emptyStyle}>Generate a set to preview platform templates.</div>;
@@ -83,10 +92,37 @@ export function PreviewGrid() {
 
   return (
     <section aria-label="Template previews" style={gridStyle}>
+      {error ? (
+        <p aria-live="polite" role="alert" style={{ ...emptyStyle, gridColumn: '1 / -1' }}>
+          {error}
+        </p>
+      ) : null}
       {picks.map((pick) => {
         const template = getTemplate(pick.templateId);
         const isSelected = selected === pick.platform;
         const selectPlatform = () => setSelected(pick.platform);
+        const canRegenerate = prompt.trim().length > 0 && !isGenerating && !regenerating;
+        const regenerate = async () => {
+          if (!canRegenerate) return;
+
+          setError(null);
+          setRegenerating(pick.platform);
+          setGenerating(true);
+
+          try {
+            await generateCopyForPick({
+              pick,
+              prompt,
+              scenarioId,
+              onValues: setSlotValues,
+            });
+          } catch (caught) {
+            setError(caught instanceof Error ? caught.message : 'Regeneration failed.');
+          } finally {
+            setRegenerating(null);
+            setGenerating(false);
+          }
+        };
         const handlePreviewKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
           if (event.key === 'Enter' || event.key === ' ') {
             event.preventDefault();
@@ -113,13 +149,14 @@ export function PreviewGrid() {
                 </Button>
                 <Button
                   aria-label={`Regenerate ${platformLabel(pick.platform)}`}
-                  disabled
+                  disabled={!canRegenerate}
+                  onClick={regenerate}
                   style={actionButtonStyle}
-                  title="Regenerate arrives in the next generation task"
+                  title={`Regenerate ${platformLabel(pick.platform)}`}
                   type="button"
                   variant="ghost"
                 >
-                  Regenerate
+                  {regenerating === pick.platform ? 'Working' : 'Regenerate'}
                 </Button>
                 <Button
                   aria-label={`Download ${platformLabel(pick.platform)} PNG`}

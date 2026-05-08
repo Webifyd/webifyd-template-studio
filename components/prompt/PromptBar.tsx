@@ -148,7 +148,7 @@ function isPickResponse(value: unknown): value is { picks: StudioPick[] } {
   );
 }
 
-async function readCopyStream(
+export async function readCopyStream(
   response: Response,
   onValues: (values: SlotValues) => void,
 ): Promise<void> {
@@ -197,6 +197,30 @@ async function readCopyStream(
   }
 }
 
+export async function generateCopyForPick({
+  pick,
+  prompt,
+  scenarioId,
+  onValues,
+}: {
+  pick: StudioPick;
+  prompt: string;
+  scenarioId: string;
+  onValues: (platform: Platform, values: SlotValues) => void;
+}): Promise<void> {
+  const copyResponse = await fetch('/api/generate-copy', {
+    body: JSON.stringify({ templateId: pick.templateId, prompt, scenarioId }),
+    headers: { 'Content-Type': 'application/json' },
+    method: 'POST',
+  });
+
+  if (!copyResponse.ok) {
+    throw new Error(`Copy generation failed for ${platformLabel(pick.platform)}.`);
+  }
+
+  await readCopyStream(copyResponse, (values) => onValues(pick.platform, values));
+}
+
 export function PromptBar() {
   const prompt = useStudio((state) => state.prompt);
   const scenarioId = useStudio((state) => state.scenarioId);
@@ -237,19 +261,14 @@ export function PromptBar() {
       setPicks(pickJson.picks);
 
       await Promise.all(
-        pickJson.picks.map(async (pick) => {
-          const copyResponse = await fetch('/api/generate-copy', {
-            body: JSON.stringify({ templateId: pick.templateId, prompt, scenarioId }),
-            headers: { 'Content-Type': 'application/json' },
-            method: 'POST',
-          });
-
-          if (!copyResponse.ok) {
-            throw new Error(`Copy generation failed for ${platformLabel(pick.platform)}.`);
-          }
-
-          await readCopyStream(copyResponse, (values) => setSlotValues(pick.platform, values));
-        }),
+        pickJson.picks.map((pick) =>
+          generateCopyForPick({
+            pick,
+            prompt,
+            scenarioId,
+            onValues: setSlotValues,
+          }),
+        ),
       );
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Generation failed.');
