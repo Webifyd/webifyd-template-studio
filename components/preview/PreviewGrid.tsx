@@ -3,6 +3,7 @@
 import type { CSSProperties } from 'react';
 import type { KeyboardEvent } from 'react';
 import { useRef, useState } from 'react';
+import { TemplatePicker } from '@/components/library/TemplatePicker';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { generateCopyForPick } from '@/components/prompt/PromptBar';
@@ -103,6 +104,7 @@ export function PreviewGrid() {
   const setGenerating = useStudio((state) => state.setGenerating);
   const setSlotValues = useStudio((state) => state.setSlotValues);
   const addCost = useStudio((state) => state.addCost);
+  const [pickerPlatform, setPickerPlatform] = useState<Platform | null>(null);
   const [regenerating, setRegenerating] = useState<Platform | null>(null);
   const [downloading, setDownloading] = useState<Platform | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -129,6 +131,10 @@ export function PreviewGrid() {
         const template = getTemplate(pick.templateId);
         const isSelected = selected === pick.platform;
         const selectPlatform = () => setSelected(pick.platform);
+        const openTemplatePicker = () => {
+          setSelected(pick.platform);
+          setPickerPlatform(pick.platform);
+        };
         const canRegenerate = prompt.trim().length > 0 && !isGenerating && !regenerating;
         const canDownload = Boolean(template) && !downloading;
         const colorVars = {
@@ -189,7 +195,7 @@ export function PreviewGrid() {
               <div style={actionsStyle}>
                 <Button
                   aria-label={`Pick template for ${platformLabel(pick.platform)}`}
-                  onClick={selectPlatform}
+                  onClick={openTemplatePicker}
                   style={actionButtonStyle}
                   type="button"
                   variant={isSelected ? 'cyan' : 'ghost'}
@@ -257,6 +263,13 @@ export function PreviewGrid() {
           </article>
         );
       })}
+      {pickerPlatform ? (
+        <TemplatePicker
+          onClose={() => setPickerPlatform(null)}
+          onError={setError}
+          platform={pickerPlatform}
+        />
+      ) : null}
     </section>
   );
 }
