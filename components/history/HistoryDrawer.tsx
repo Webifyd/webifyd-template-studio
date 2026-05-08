@@ -5,7 +5,7 @@ import type { CSSProperties } from 'react';
 import { Button } from '@/components/ui/Button';
 import { useStudio } from '@/lib/state/studio-store';
 import { clearHistory, loadHistory } from '@/lib/storage/local';
-import type { HistoryEntry, Platform } from '@/lib/types';
+import type { HistoryEntry, Platform, SlotValue, SlotValues } from '@/lib/types';
 import { getScenario } from '@/scenarios/_registry';
 
 const PLATFORMS: Platform[] = ['instagram', 'linkedin', 'twitter', 'story'];
@@ -102,6 +102,78 @@ function relativeTime(createdAt: number): string {
   return `${Math.floor(hours / 24)}d ago`;
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isPlatform(value: unknown): value is Platform {
+  return typeof value === 'string' && PLATFORMS.includes(value as Platform);
+}
+
+function isKeyValueArray(value: unknown): value is Array<{ label: string; value: string }> {
+  return (
+    Array.isArray(value) &&
+    value.every(
+      (item) =>
+        isRecord(item) && typeof item.label === 'string' && typeof item.value === 'string',
+    )
+  );
+}
+
+function isImageValue(value: unknown): value is { src: string; alt?: string } {
+  return (
+    isRecord(value) &&
+    typeof value.src === 'string' &&
+    (!('alt' in value) || typeof value.alt === 'string')
+  );
+}
+
+function isSlotValue(value: unknown): value is SlotValue {
+  return (
+    value === null ||
+    typeof value === 'string' ||
+    (Array.isArray(value) && value.every((item) => typeof item === 'string')) ||
+    isKeyValueArray(value) ||
+    isImageValue(value)
+  );
+}
+
+function isSlotValues(value: unknown): value is SlotValues {
+  return isRecord(value) && Object.values(value).every(isSlotValue);
+}
+
+function isSelection(value: unknown): value is HistoryEntry['selections'][number] {
+  return (
+    isRecord(value) &&
+    isPlatform(value.platform) &&
+    typeof value.templateId === 'string' &&
+    typeof value.reasoning === 'string'
+  );
+}
+
+function isHistoryEntry(value: unknown): value is HistoryEntry {
+  if (!isRecord(value) || !isRecord(value.values)) return false;
+
+  const values = value.values;
+
+  return (
+    typeof value.id === 'string' &&
+    Number.isFinite(value.createdAt) &&
+    typeof value.prompt === 'string' &&
+    typeof value.scenarioId === 'string' &&
+    Array.isArray(value.platforms) &&
+    value.platforms.every(isPlatform) &&
+    Array.isArray(value.selections) &&
+    value.selections.every(isSelection) &&
+    PLATFORMS.every((platform) => !(platform in values) || isSlotValues(values[platform])) &&
+    (!('costUsd' in value) || typeof value.costUsd === 'number')
+  );
+}
+
+function loadValidHistory(): HistoryEntry[] {
+  return loadHistory().filter(isHistoryEntry);
+}
+
 export function HistoryDrawer() {
   const [entries, setEntries] = useState<HistoryEntry[]>([]);
   const [collapsed, setCollapsed] = useState(false);
@@ -113,7 +185,7 @@ export function HistoryDrawer() {
   const setSelected = useStudio((state) => state.setSelected);
 
   useEffect(() => {
-    const refresh = () => setEntries(loadHistory());
+    const refresh = () => setEntries(loadValidHistory());
 
     refresh();
     window.addEventListener('webifyd:history-updated', refresh);

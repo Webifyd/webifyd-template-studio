@@ -321,17 +321,21 @@ export function PromptBar() {
         ),
       );
 
-      appendHistory({
-        id: crypto.randomUUID(),
-        createdAt: Date.now(),
-        prompt,
-        scenarioId,
-        platforms: [...platforms],
-        selections: pickJson.picks.map((pick) => ({ ...pick })),
-        values: generatedValues,
-        costUsd: generationCost,
-      });
-      window.dispatchEvent(new Event('webifyd:history-updated'));
+      try {
+        appendHistory({
+          id: crypto.randomUUID(),
+          createdAt: Date.now(),
+          prompt,
+          scenarioId,
+          platforms: [...platforms],
+          selections: pickJson.picks.map((pick) => ({ ...pick })),
+          values: generatedValues,
+          costUsd: generationCost,
+        });
+        window.dispatchEvent(new Event('webifyd:history-updated'));
+      } catch (caught) {
+        console.warn('Failed to save generation history.', caught);
+      }
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Generation failed.');
     } finally {
