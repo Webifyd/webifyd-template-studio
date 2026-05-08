@@ -2,10 +2,11 @@
 
 import type { CSSProperties } from 'react';
 import type { KeyboardEvent } from 'react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { generateCopyForPick } from '@/components/prompt/PromptBar';
 import { useStudio } from '@/lib/state/studio-store';
+import { snapshotPlatform } from '@/lib/render/snapshot';
 import { getTemplate } from '@/templates/_registry';
 import { PlatformPreview } from './PlatformPreview';
 import type { Platform } from '@/lib/types';
@@ -63,6 +64,12 @@ const actionButtonStyle: CSSProperties = {
   padding: '8px 10px',
 };
 
+const hiddenMirrorStyle: CSSProperties = {
+  left: -10000,
+  position: 'absolute',
+  top: 0,
+};
+
 function platformLabel(platform: Platform) {
   const labels: Record<Platform, string> = {
     instagram: 'Instagram',
@@ -80,11 +87,15 @@ export function PreviewGrid() {
   const prompt = useStudio((state) => state.prompt);
   const scenarioId = useStudio((state) => state.scenarioId);
   const isGenerating = useStudio((state) => state.isGenerating);
+  const values = useStudio((state) => state.values);
+  const colors = useStudio((state) => state.colors);
   const setSelected = useStudio((state) => state.setSelected);
   const setGenerating = useStudio((state) => state.setGenerating);
   const setSlotValues = useStudio((state) => state.setSlotValues);
   const [regenerating, setRegenerating] = useState<Platform | null>(null);
+  const [downloading, setDownloading] = useState<Platform | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const snapshotRefs = useRef<Partial<Record<Platform, HTMLDivElement | null>>>({});
 
   if (!picks.length) {
     return <div style={emptyStyle}>Generate a set to preview platform templates.</div>;
@@ -102,6 +113,26 @@ export function PreviewGrid() {
         const isSelected = selected === pick.platform;
         const selectPlatform = () => setSelected(pick.platform);
         const canRegenerate = prompt.trim().length > 0 && !isGenerating && !regenerating;
+        const canDownload = Boolean(template) && !downloading;
+        const colorVars = {
+          '--orange': colors.primary ?? 'var(--orange)',
+          '--cyan': colors.accent ?? 'var(--cyan)',
+        } as CSSProperties;
+        const download = async () => {
+          const target = snapshotRefs.current[pick.platform];
+          if (!target || !canDownload) return;
+
+          setError(null);
+          setDownloading(pick.platform);
+
+          try {
+            await snapshotPlatform(target, pick.platform, `${pick.platform}-${pick.templateId}`);
+          } catch (caught) {
+            setError(caught instanceof Error ? caught.message : 'Download failed.');
+          } finally {
+            setDownloading(null);
+          }
+        };
         const regenerate = async () => {
           if (!canRegenerate) return;
 
@@ -160,13 +191,14 @@ export function PreviewGrid() {
                 </Button>
                 <Button
                   aria-label={`Download ${platformLabel(pick.platform)} PNG`}
-                  disabled
+                  disabled={!canDownload}
+                  onClick={download}
                   style={actionButtonStyle}
-                  title="Download arrives in the PNG export task"
+                  title={`Download ${platformLabel(pick.platform)} PNG`}
                   type="button"
                   variant="ghost"
                 >
-                  Download
+                  {downloading === pick.platform ? 'Saving' : 'Download'}
                 </Button>
               </div>
             </div>
@@ -187,6 +219,23 @@ export function PreviewGrid() {
             >
               <PlatformPreview platform={pick.platform} templateId={pick.templateId} />
             </div>
+            {template ? (
+              <div
+                aria-hidden="true"
+                ref={(node) => {
+                  snapshotRefs.current[pick.platform] = node;
+                }}
+                style={{
+                  ...hiddenMirrorStyle,
+                  ...colorVars,
+                  height: template.meta.dimensions.h,
+                  width: template.meta.dimensions.w,
+                }}
+                data-snapshot-target
+              >
+                <template.Template slots={values[pick.platform] ?? {}} />
+              </div>
+            ) : null}
           </article>
         );
       })}
